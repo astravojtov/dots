@@ -151,13 +151,25 @@ if executable('rust-analyzer')
   augroup END
 endif
 
+" typescript-language-server (JavaScript/TypeScript)
+if executable('typescript-language-server')
+  augroup vimrc_lsp_ts
+    autocmd!
+    autocmd User lsp_setup call lsp#register_server({
+          \ 'name': 'typescript-language-server',
+          \ 'cmd': ['typescript-language-server', '--stdio'],
+          \ 'allowlist': ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'typescript.tsx', 'javascript.jsx'],
+          \ })
+  augroup END
+endif
+
 function! s:on_lsp_buffer_enabled() abort
   setlocal signcolumn=number
   if exists('+tagfunc')
     setlocal tagfunc=lsp#tagfunc
   endif
 
-  " Common LSP mappings (Go/C/C++/Rust)
+  " Common LSP mappings (Go/C/C++/Rust/JS/TS)
   nmap <buffer> <leader>rn <plug>(lsp-rename)
   nmap <buffer> <leader>ca <plug>(lsp-code-action)
   nmap <buffer> gr         <plug>(lsp-references)
@@ -167,7 +179,7 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> ]g         <plug>(lsp-next-diagnostic)
   nnoremap <buffer> <leader>ch :LspHover<CR>
 
-  " For C/C++/Rust use LSP for definition/hover. For Go keep vim-go (tag stack).
+  " For C/C++/Rust/JS/TS use LSP for definition/hover. For Go keep vim-go (tag stack).
   if &filetype !=# 'go'
     nmap <buffer> gd <plug>(lsp-definition)
     nmap <buffer> gD <plug>(lsp-declaration)
