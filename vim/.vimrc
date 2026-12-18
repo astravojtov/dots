@@ -220,3 +220,13 @@ function! s:setup_lsp_highlights() abort
 endfunction
 
 call s:setup_lsp_highlights()
+
+" --- restore last session when vim is started without file/folder args ---
+let s:last_session = expand('~/.vim/last_session.vim')
+
+augroup vimrc_last_session
+  autocmd!
+  autocmd StdinReadPre * let s:std_in = 1
+  autocmd VimLeavePre * if argc() == 0 && !exists('s:std_in') | execute 'silent! mksession! ' . fnameescape(s:last_session) | endif
+  autocmd VimEnter * nested if argc() == 0 && !exists('s:std_in') && filereadable(s:last_session) | execute 'silent! source ' . fnameescape(s:last_session) | endif
+augroup END
