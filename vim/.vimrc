@@ -16,6 +16,9 @@ set encoding=utf-8
 set number
 set signcolumn=number
 
+" Allow cursor to move one character past end of line in normal mode
+set virtualedit=onemore
+
 " ---------------------------------------------------------------- vim-go
 let g:go_fmt_command          = 'gofumpt'   " формат по :GoFmt
 " автоформат на :w делает сам vimrc (s:go_fmt_autosave): в vim-go 2026-08
