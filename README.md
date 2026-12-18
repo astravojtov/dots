@@ -3,7 +3,7 @@
 Персональные конфиги для:
 - `foot` (терминал)
 - `tmux` (вкладки/сессии внутри терминала)
-- `vim` (редактор: Go/C/C++/Rust/JS/TS)
+- `vim` (редактор: Go/C/C++/Rust/JS/TS/Vue)
 - `bash` (`fzf`-функция для быстрого открытия файлов в vim)
 
 ## Установка
@@ -92,14 +92,14 @@ tmux используется как слой вкладок внутри `foot`
 
 ## Vim (`vim/.vimrc`)
 
-Конфиг рассчитан на разработку Go / C / C++ / Rust / JS / TS (основной фокус — Go).
+Конфиг рассчитан на разработку Go / C / C++ / Rust / JS / TS / Vue (основной фокус — Go).
 
 ### Установленные/используемые инструменты
 - `vim-go` (Go команды, форматирование, gd/doc через vim-go)
 - `vim-lsp` (LSP: диагностика, навигация, rename, code actions)
 - `asyncomplete.vim` + `asyncomplete-lsp.vim` (автодополнение)
 - `fzf` (поиск файлов внутри vim)
-- LSP-серверы: `gopls` (Go), `clangd` (C/C++), `rust-analyzer` (Rust), `typescript-language-server` (JS/TS)
+- LSP-серверы: `gopls` (Go), `clangd` (C/C++), `rust-analyzer` (Rust), `typescript-language-server` (JS/TS), `vue-language-server` (Vue)
 
 > Плагины vim лежат в `~/.vim/pack/plugins/start/...` (vim packages, без менеджера плагинов).
 
@@ -149,7 +149,7 @@ tmux используется как слой вкладок внутри `foot`
 | `Ctrl + n` / `Ctrl + p` | Навигация по списку дополнений (стандартный Vim) |
 | `Enter` | Подтвердить выбранный пункт; если пункт не выбран — обычный перевод строки |
 
-### LSP бинды (общие: Go / C / C++ / Rust / JS / TS)
+### LSP бинды (общие: Go / C / C++ / Rust / JS / TS / Vue)
 Эти бинды активируются, когда LSP подключён к буферу.
 
 | Клавиша | Действие |
@@ -172,6 +172,7 @@ tmux используется как слой вкладок внутри `foot`
 | C / C++ / ObjC / ObjCpp | `gd` = LSP definition, `gD` = LSP declaration, `K` = LSP hover |
 | Rust | `gd` = LSP definition, `gD` = LSP declaration, `K` = LSP hover |
 | JS / TS / JSX / TSX | `gd` = LSP definition, `gD` = LSP declaration, `K` = LSP hover |
+| Vue | `gd` = LSP definition, `gD` = LSP declaration, `K` = LSP hover |
 
 ### Форматирование Go
 - При сохранении `.go` файла запускается `gofumpt` (через автокоманду в vimrc).
@@ -230,6 +231,9 @@ fv
 
 ### JS / TS
 - Нужен `typescript-language-server` в PATH (обычно: `npm i -g typescript typescript-language-server`).
+
+### Vue
+- Нужен `vue-language-server` в PATH (обычно: `npm i -g @vue/language-server`).
 
 ### Быстрая проверка после изменений
 ```bash
