@@ -119,21 +119,51 @@ else
         \ | echohl None
 endif
 
+" clangd (C/C++)
+if executable('clangd')
+  augroup vimrc_lsp_clangd
+    autocmd!
+    autocmd User lsp_setup call lsp#register_server({
+          \ 'name': 'clangd',
+          \ 'cmd': ['clangd', '--background-index'],
+          \ 'allowlist': ['c', 'cpp', 'objc', 'objcpp'],
+          \ })
+  augroup END
+endif
+
+" rust-analyzer (Rust)
+if executable('rust-analyzer')
+  augroup vimrc_lsp_rust
+    autocmd!
+    autocmd User lsp_setup call lsp#register_server({
+          \ 'name': 'rust-analyzer',
+          \ 'cmd': ['rust-analyzer'],
+          \ 'allowlist': ['rust'],
+          \ })
+  augroup END
+endif
+
 function! s:on_lsp_buffer_enabled() abort
-  if &filetype ==# 'go'
-    setlocal signcolumn=number
-    if exists('+tagfunc')
-      setlocal tagfunc=lsp#tagfunc
-    endif
-    " gd/gD/K остаются за vim-go (:GoDef/:GoDoc) — они умеют tag stack
-    nmap <buffer> <leader>rn <plug>(lsp-rename)
-    nmap <buffer> <leader>ca <plug>(lsp-code-action)
-    nmap <buffer> gr       <plug>(lsp-references)
-    nmap <buffer> gi       <plug>(lsp-implementation)
-    nmap <buffer> gt       <plug>(lsp-type-definition)
-    nmap <buffer> [g       <plug>(lsp-previous-diagnostic)
-    nmap <buffer> ]g       <plug>(lsp-next-diagnostic)
-    nnoremap <buffer> <leader>ch :LspHover<CR>
+  setlocal signcolumn=number
+  if exists('+tagfunc')
+    setlocal tagfunc=lsp#tagfunc
+  endif
+
+  " Common LSP mappings (Go/C/C++/Rust)
+  nmap <buffer> <leader>rn <plug>(lsp-rename)
+  nmap <buffer> <leader>ca <plug>(lsp-code-action)
+  nmap <buffer> gr         <plug>(lsp-references)
+  nmap <buffer> gi         <plug>(lsp-implementation)
+  nmap <buffer> gt         <plug>(lsp-type-definition)
+  nmap <buffer> [g         <plug>(lsp-previous-diagnostic)
+  nmap <buffer> ]g         <plug>(lsp-next-diagnostic)
+  nnoremap <buffer> <leader>ch :LspHover<CR>
+
+  " For C/C++/Rust use LSP for definition/hover. For Go keep vim-go (tag stack).
+  if &filetype !=# 'go'
+    nmap <buffer> gd <plug>(lsp-definition)
+    nmap <buffer> gD <plug>(lsp-declaration)
+    nnoremap <buffer> K :LspHover<CR>
   endif
 endfunction
 
