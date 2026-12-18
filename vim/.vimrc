@@ -19,6 +19,11 @@ set signcolumn=number
 " Allow cursor to move one character past end of line in normal mode
 set virtualedit=onemore
 
+" Show current position in file
+set ruler
+set laststatus=2
+set statusline=%f\ %m%r%h%w%=\ [%{&filetype}]\ ln\ %l/%L\ col\ %c\ %p%%
+
 " ---------------------------------------------------------------- vim-go
 let g:go_fmt_command          = 'gofumpt'   " формат по :GoFmt
 " автоформат на :w делает сам vimrc (s:go_fmt_autosave): в vim-go 2026-08
