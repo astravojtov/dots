@@ -12,6 +12,10 @@ source $VIMRUNTIME/defaults.vim
 
 set encoding=utf-8
 
+" Line numbers (and keep diagnostics signs in the number column, no extra gray stripe)
+set number
+set signcolumn=number
+
 " ---------------------------------------------------------------- vim-go
 let g:go_fmt_command          = 'gofumpt'   " формат по :GoFmt
 " автоформат на :w делает сам vimrc (s:go_fmt_autosave): в vim-go 2026-08
@@ -117,7 +121,7 @@ endif
 
 function! s:on_lsp_buffer_enabled() abort
   if &filetype ==# 'go'
-    setlocal signcolumn=yes
+    setlocal signcolumn=number
     if exists('+tagfunc')
       setlocal tagfunc=lsp#tagfunc
     endif
