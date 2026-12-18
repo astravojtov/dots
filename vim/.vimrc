@@ -165,3 +165,9 @@ nnoremap <silent> <C-p> :call fzf#run(fzf#wrap({
       \ 'options': '--preview "sed -n 1,200p -- {} 2>/dev/null" --preview-window=right:60%:wrap',
       \ 'sink': 'edit'
       \ }))<CR>
+
+" --- insert mode movement (Ctrl+hjkl) ---
+inoremap <C-h> <Left>
+inoremap <C-j> <Down>
+inoremap <C-k> <Up>
+inoremap <C-l> <Right>
