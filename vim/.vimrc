@@ -20,7 +20,7 @@ let g:go_fmt_autosave         = 0
 let g:go_imports_autosave     = 0
 let g:go_def_mode             = 'gopls'
 let g:go_info_mode            = 'gopls'
-let g:go_auto_sameids         = 1           " подсветка одинаковых идентификаторов
+let g:go_auto_sameids         = 0           " отключено: конфликтует с LSP highlight (gopls)
 let g:go_echo_go_info         = 0           " не дёргать gopls на каждое движение курсора
 let g:go_auto_type_info       = 0
 let g:go_list_type            = 'quickfix'
@@ -171,3 +171,18 @@ inoremap <C-h> <Left>
 inoremap <C-j> <Down>
 inoremap <C-k> <Up>
 inoremap <C-l> <Right>
+
+" --- readable LSP/same-id highlight (no blinding white) ---
+augroup vimrc_lsp_highlight
+  autocmd!
+  autocmd User lsp_buffer_enabled call s:setup_lsp_highlights()
+  autocmd ColorScheme * call s:setup_lsp_highlights()
+augroup END
+
+function! s:setup_lsp_highlights() abort
+  " vim-lsp uses lspReference (linked to CursorColumn by default)
+  highlight lspReference term=underline cterm=underline gui=underline
+  highlight goSameId term=underline cterm=underline gui=underline
+endfunction
+
+call s:setup_lsp_highlights()
