@@ -12,6 +12,24 @@ source $VIMRUNTIME/defaults.vim
 
 set encoding=utf-8
 
+" Indentation (smaller tabs)
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+
+" Extra spacing between lines (GUI Vim; terminals ignore linespace)
+set linespace=3
+
+" Syntax / colors
+if has('termguicolors')
+  " Foot supports truecolor
+  set termguicolors
+endif
+set background=dark
+silent! colorscheme habamax
+syntax on
+filetype plugin indent on
+
 " Line numbers (and keep diagnostics signs in the number column, no extra gray stripe)
 set number
 set signcolumn=number
@@ -39,6 +57,17 @@ let g:go_list_type            = 'quickfix'
 let g:go_test_show_name       = 1
 " диагностику рисует vim-lsp, чтобы не было дублей от двух gopls
 let g:go_diagnostics_enabled  = 0
+
+" Richer Go syntax highlighting (vim-go)
+let g:go_highlight_types = 1
+let g:go_highlight_fields = 1
+let g:go_highlight_functions = 1
+let g:go_highlight_function_calls = 1
+let g:go_highlight_extra_types = 1
+let g:go_highlight_operators = 1
+let g:go_highlight_format_strings = 1
+let g:go_highlight_build_constraints = 1
+let g:go_highlight_generate_tags = 1
 
 " формат по BufWritePre своей функцией: gofumpt через stdin, без потери буфера
 function! s:go_fmt_autosave() abort
@@ -252,6 +281,34 @@ function! s:setup_lsp_highlights() abort
 endfunction
 
 call s:setup_lsp_highlights()
+
+" --- git diff (open in a vertical terminal split) ---
+" :Gdiff            -> git diff (whole repo)
+" :Gdiff --staged   -> staged changes
+" :Gdiff -- %       -> diff for current file
+command! -nargs=* Gdiff vert terminal ++norestore git diff <args>
+
+" --- system clipboard ---
+" vim-gtk3 (+clipboard): use system clipboard for all yanks/pastes.
+" plain vim without +clipboard (Wayland): sync yanks to wl-copy.
+if has('clipboard')
+  set clipboard=unnamedplus
+elseif executable('wl-copy') && executable('wl-paste')
+  function! s:WlCopyYank() abort
+    if v:event.operator ==# 'y'
+      silent call system('wl-copy --type text/plain', getreg(v:event.regname ==# '' ? '"' : v:event.regname))
+    endif
+  endfunction
+
+  augroup wl_clipboard
+    autocmd!
+    autocmd TextYankPost * call s:WlCopyYank()
+  augroup END
+
+  " Paste from system clipboard in normal mode
+  nnoremap <silent> <leader>p :let @"=substitute(system('wl-paste --no-newline'), "\r", "", "g")<CR>p
+  nnoremap <silent> <leader>P :let @"=substitute(system('wl-paste --no-newline'), "\r", "", "g")<CR>P
+endif
 
 " --- restore last session when vim is started without file/folder args ---
 let s:last_session = expand('~/.vim/last_session.vim')
