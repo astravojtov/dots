@@ -6,12 +6,10 @@ set -euo pipefail
 
 DOTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "==> Installing foot config..."
-mkdir -p "$HOME/.config/foot"
-cp "$DOTS_DIR/foot/foot.ini" "$HOME/.config/foot/foot.ini"
-
-echo "==> Installing tmux config..."
-cp "$DOTS_DIR/tmux/.tmux.conf" "$HOME/.tmux.conf"
+echo "==> Installing wezterm config..."
+mkdir -p "$HOME/.config/wezterm"
+cp "$DOTS_DIR/wezterm/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
+cp "$DOTS_DIR/wezterm/wezterm.lua" "$HOME/.wezterm.lua"
 
 echo "==> Installing vim config..."
 cp "$DOTS_DIR/vim/.vimrc" "$HOME/.vimrc"
@@ -26,14 +24,8 @@ else
   echo "    added fv() to ~/.bashrc"
 fi
 
-# Reload tmux config if a tmux server is running
-if command -v tmux >/dev/null 2>&1 && tmux info >/dev/null 2>&1; then
-  tmux source-file "$HOME/.tmux.conf" || true
-  echo "==> tmux config reloaded (running sessions)."
-fi
-
 echo "Done."
 echo "Notes:"
-echo " - Restart foot to apply foot.ini changes."
+echo " - Restart wezterm (or reload config) to apply wezterm.lua changes."
 echo " - Run 'source ~/.bashrc' (or open a new shell) to use fv()."
 echo " - Restart vim to apply .vimrc changes."
